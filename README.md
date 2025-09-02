@@ -1,5 +1,7 @@
 # CLI-Tetris
 
+<img width="1920" height="1039" alt="Screenshot_02-Sep_13-43-28_5846" src="https://github.com/user-attachments/assets/ce604a00-de12-4d62-9d73-3db69d2cfcbb" />
+
 A small, fast, terminal Tetris clone written in Python using `curses`.
 Plays like the classic Tetris but in plain ASCII (no colors by default), perfect for a terminal window on Linux, macOS or Windows (with `windows-curses`).
 
