@@ -21,7 +21,7 @@ borders = {"left": "<!", "right": "!>", "bottom": "=="}
 WIDTH = 10   # columns (each uses 2 characters visually)
 HEIGHT = 20  # rows
 
-# Tetromino shapes (precomputed rotations)
+# Tetromino shapes
 PIECES = {
     "I": [
         [[1, 1, 1, 1]],
@@ -102,10 +102,6 @@ def piece_size(matrix):
 
 
 def check_collision(board, matrix, row, col):
-    """
-    Return True if placing matrix at (row, col) would collide with walls, floor, or filled cells.
-    row, col are coordinates on the board (row 0..HEIGHT-1, col 0..WIDTH-1)
-    """
     m_h, m_w = piece_size(matrix)
     for r in range(m_h):
         for c in range(m_w):
@@ -125,7 +121,7 @@ def check_collision(board, matrix, row, col):
 
 
 def stamp_piece(board, matrix, row, col):
-    """Stamp piece into board (mutates board)."""
+    # Stamp piece into board (mutates board).
     m_h, m_w = piece_size(matrix)
     for r in range(m_h):
         for c in range(m_w):
@@ -137,7 +133,7 @@ def stamp_piece(board, matrix, row, col):
 
 
 def clear_full_lines(board):
-    """Remove full lines and return number of cleared lines."""
+    # Remove full lines and return number of cleared lines.
     new_board = [row for row in board if any(cell == 0 for cell in row)]
     cleared = HEIGHT - len(new_board)
     while len(new_board) < HEIGHT:
@@ -148,7 +144,7 @@ def clear_full_lines(board):
 
 
 def board_with_piece(board, matrix, row, col):
-    """Return a new board that is a copy of board with the piece overlaid (without mutating original)."""
+    # Return a new board that is a copy of board with the piece overlaid (without mutating original).
     temp = [r[:] for r in board]
     m_h, m_w = piece_size(matrix)
     for r in range(m_h):
@@ -162,9 +158,8 @@ def board_with_piece(board, matrix, row, col):
 
 
 def render_screen_lines(board, current_piece=None):
-    """Return list of strings that represent rows for printing.
-       current_piece is a tuple (name, rotation, row, col) or None.
-    """
+    # Return list of strings that represent rows for printing.
+    # current_piece is a tuple (name, rotation, row, col) or None.
     if current_piece:
         name, rot, prow, pcol = current_piece
         matrix = get_piece_matrix(name, rot)
@@ -194,11 +189,6 @@ def render_screen_lines(board, current_piece=None):
 
 
 def render_next_piece_box(next_piece, min_box_w=4, box_h=4):
-    """
-    Return list of strings representing a small boxed UI for the next piece.
-    - min_box_w: ensure the box is at least this many cells wide
-    - box_h: number of cell-rows inside the box (height)
-    """
     # Build box cell width (in board columns)
     if not next_piece:
         m_w = 0
@@ -239,10 +229,6 @@ def render_next_piece_box(next_piece, min_box_w=4, box_h=4):
 
 
 def movement_handler(stdscr):
-    """
-    The main game loop using curses. Handles gravity, input (WASD + arrows), rotation, collision,
-    piece locking and spawning.
-    """
     curses.curs_set(0)       # hide cursor
     stdscr.nodelay(True)     # non-blocking getch
     stdscr.keypad(True)      # enable special keys like arrows
@@ -279,7 +265,7 @@ def movement_handler(stdscr):
 
     # Simple wall-kick: try offsets in order if rotation collides
     def try_rotate_with_kick(cur, direction=1):
-        """direction=1 for +90deg, -1 for -90deg (we always do +1 here)."""
+        # direction=1 for +90deg, -1 for -90deg (we always do +1 here).
         name = cur["name"]
         new_rot = (cur["rot"] + direction) % len(PIECES[name])
         matrix = get_piece_matrix(name, new_rot)
